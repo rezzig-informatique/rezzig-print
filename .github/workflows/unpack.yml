@@ -1,0 +1,19 @@
+name: unpack
+on:
+  push:
+    paths: [.github/workflows/unpack.yml]
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          tar -xzf source.tar.gz
+          rm source.tar.gz
+          git config user.name "rezzig-informatique"
+          git config user.email "rezzig-informatique@users.noreply.github.com"
+          git add -A
+          git commit -m "Rezzig Print 1.0.1 source"
+          git push
